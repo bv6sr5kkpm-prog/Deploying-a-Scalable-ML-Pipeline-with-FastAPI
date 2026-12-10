@@ -1,28 +1,39 @@
 import pytest
-# TODO: add necessary import
-
-# TODO: implement the first test. Change the function name and input as needed
-def test_one():
-    """
-    # add description for the first test
-    """
-    # Your code here
-    pass
+import numpy as np
+from sklearn.ensemble import RandomForestClassifier
+from ml.data import apply_label
+from ml.model import train_model, compute_model_metrics
 
 
-# TODO: implement the second test. Change the function name and input as needed
-def test_two():
+def test_apply_labels():
     """
-    # add description for the second test
+    Test that binary predictions are converted into the correct salary labels.
     """
-    # Your code here
-    pass
+    assert apply_label(np.array([0])) == "<=50K"
+    assert apply_label(np.array([1])) == ">50K"
 
 
-# TODO: implement the third test. Change the function name and input as needed
-def test_three():
+def test_train_model():
     """
-    # add description for the third test
+    Test that training returns a Random Forest Classifier.
     """
-    # Your code here
-    pass
+    X_train = np.array([[1, 2], [3, 4], [5, 6], [7, 8]])
+    y_train = np.array([0, 0, 1, 1])
+
+    model = train_model(X_train, y_train)
+
+    assert isinstance(model, RandomForestClassifier)
+
+
+def test_compute_model_metrics():
+    """
+    Test that the model metrics return the expected values.
+    """
+    y = np.array([0, 0, 1, 1])
+    preds = np.array([0, 1, 1, 1])
+
+    precision, recall, fbeta = compute_model_metrics(y, preds)
+
+    assert precision == pytest.approx(2 / 3)
+    assert recall == pytest.approx(1.0)
+    assert fbeta == pytest.approx(0.8)
