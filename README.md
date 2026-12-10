@@ -27,3 +27,33 @@ Working in a command line environment is recommended for ease of use with git an
 *  Create a RESTful API using FastAPI this must implement:
     * GET on the root giving a welcome message.
     * POST that does model inference.
+
+
+# Project Submission
+
+## GitHub Repository
+
+https://github.com/bv6sr5kkpm-prog/Deploying-a-Scalable-ML-Pipeline-with-FastAPI
+
+## Model Performance
+
+The Random Forest Classifier achieved the following results:
+
+| Metric | Score |
+|--------|-------|
+| Precision | 0.7391 |
+| Recall | 0.6384 |
+| F1 Score | 0.6851 |
+
+## Project Validation
+
+- All three unit tests passed.
+- Flake8 passed with zero errors.
+- Both GET and POST API requests returned status code 200.
+- GitHub Actions continuous integration passed.
+
+## Submission Screenshots
+
+- [Unit Tests](screenshots/unit_test.png)
+- [Local API](screenshots/local_api.png)
+- [Continuous Integration](screenshots/continuous_integration.png)
